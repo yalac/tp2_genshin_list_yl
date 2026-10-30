@@ -26,7 +26,40 @@ class _HomePagesState extends State<HomePages> {
         title: Text('Listes Personnages Genshin Impact'),
         backgroundColor: Colors.deepPurpleAccent,
       ),
-      body: Container(color: Colors.deepPurple),
+      body: Container(
+        color: Colors.deepPurple,
+        child: FutureBuilder<List<Character>>(
+          future: charactersFuture,
+          builder: (context, snapshot) {
+            // 1. En attente de la réponse du serveur
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            // 2. Erreur, ou liste vide (getListCharactersFromApi retourne [] en cas d'échec)
+            if (snapshot.hasError ||
+                !snapshot.hasData ||
+                snapshot.data!.isEmpty) {
+              return const Center(
+                child: Text(
+                  'Impossible de charger les personnages',
+                  style: TextStyle(color: Colors.white),
+                ),
+              );
+            }
+            // 3. Succès : on affiche les noms des characters de l'API
+            return ListView.builder(
+              itemCount: snapshot.data!.length,
+              itemBuilder: (context, index) {
+                final character = snapshot.data![index];
+                return Text(
+                  character.name ?? 'Nom inconnu',
+                  style: const TextStyle(color: Colors.white, fontSize: 18),
+                );
+              },
+            );
+          },
+        ),
+      ),
     );
   }
 }
