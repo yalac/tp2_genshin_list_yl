@@ -3,7 +3,7 @@ import 'package:tp2_genshin_list_yl/models/characters_list.dart';
 import 'package:tp2_genshin_list_yl/services/characters_api.dart';
 
 class HomePages extends StatefulWidget {
-  const new({super.key});
+  const HomePages({super.key});
 
   @override
   State<HomePages> createState() => _HomePagesState();
