@@ -16,7 +16,7 @@ class _HomePagesState extends State<HomePages> {
   void initState() {
     super.initState();
     // L'appel à l'API est lancé UNE seule fois, à la création de l'écran
-    charactersFuture = getListCharacterFromApi();
+    //charactersFuture = getListCharacterFromApi();
   }
 
   @override

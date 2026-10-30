@@ -1,17 +1,24 @@
 import 'package:http/http.dart' as http;
 import 'package:tp2_genshin_list_yl/models/characters_list.dart';
+import 'package:tp2_genshin_list_yl/services/api_service.dart';
 
-Future<List<Character>> getListCharacterFromApi() async {
-  var url = Uri.https('genshin-db-api.vercel.app', '/api/v5/characters', {
-    'query': 'names',
-    'matchCategories': 'true',
-  });
+class CharactersApi implements ApiService {
+  CharactersApi({http.Client? client}) : client = client ?? http.Client();
 
-  var response = await http.get(url);
-  if (response.statusCode == 200) {
-    var json = response.body;
-    return characterFromJson(json);
-  } else {
-    return [];
+  final http.Client client;
+
+  @override
+  Future<List<Character>> getCharacters() async {
+    final url = Uri.https('genshin-db-api.vercel.app', '/api/v5/characters', {
+      'query': 'names',
+      'matchCategories': 'true',
+    });
+
+    var response = await client.get(url);
+    if (response.statusCode == 200) {
+      return characterFromJson(response.body);
+    } else {
+      throw Exception("Le serveur a répondu avec une erreur (code ${response.statusCode})");
+    }
   }
 }
