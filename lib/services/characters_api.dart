@@ -1,5 +1,5 @@
 import 'package:http/http.dart' as http;
-import 'package:tp2_genshin_list_yl/models/characters.dart';
+import 'package:tp2_genshin_list_yl/models/characters_list.dart';
 
 Future<List<Character>> getCharacterFromApi() async {
   var url = Uri.http('genshin.jmp.blue', '/characters/all', {'q': '{http}'});
