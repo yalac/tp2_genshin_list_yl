@@ -21,6 +21,12 @@ class _HomePagesState extends State<HomePages> {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Listes Personnages Genshin Impact'),
+        backgroundColor: Colors.deepPurpleAccent,
+      ),
+      body: Container(color: Colors.deepPurple),
+    );
   }
 }
