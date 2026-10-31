@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tp2_genshin_list_yl/locator.dart';
 import 'package:tp2_genshin_list_yl/models/character_detail.dart';
+import 'package:tp2_genshin_list_yl/providers/character_provider.dart'; // -> pour le ListState
 import 'package:tp2_genshin_list_yl/services/api_service.dart';
-
-enum ListState { loading, error, success}
 
 class CharacterDetailProvider extends ChangeNotifier {
   final ApiService api = getIt<ApiService>();

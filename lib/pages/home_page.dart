@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
+import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 
-class HomePages extends StatefulWidget {
-  const HomePages({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  State<HomePages> createState() => _HomePagesState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePagesState extends State<HomePages> {
+class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,11 +68,24 @@ class _HomePagesState extends State<HomePages> {
                 itemCount: characterProvider.character.length,
                 itemBuilder: (context, index) {
                   final character = characterProvider.character[index];
+                  final name = character.name;
                   return ListTile(
                     title: Text(
                       character.name ?? "Nom pas enregistré",
                       style: TextStyle(color: Colors.white),
                     ),
+                    onTap: name == null
+                        ? null
+                        : () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ChangeNotifierProvider(
+                                create: (_) =>
+                                    CharacterDetailProvider()..load(name),
+                                child: DetailPage(),
+                              ),
+                            ),
+                          ),
                   );
                 },
               ),

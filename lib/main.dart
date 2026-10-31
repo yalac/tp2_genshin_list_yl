@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/locator.dart';
-import 'package:tp2_genshin_list_yl/pages/home_pages.dart';
+import 'package:tp2_genshin_list_yl/pages/home_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 
 void main() {
@@ -20,7 +20,7 @@ class GenshinListApp extends StatelessWidget {
           create: (_) => CharacterProvider()..load(),
         ),
       ],
-      child: MaterialApp(debugShowCheckedModeBanner: false, home: HomePages()),
+      child: MaterialApp(debugShowCheckedModeBanner: false, home: HomePage()),
     );
   }
 }
