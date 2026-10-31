@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 import 'package:tp2_genshin_list_yl/widgets/character_image.dart';
-import 'package:tp2_genshin_list_yl/widgets/error_message.dart'; // -> utilisation du ListState
+import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
+import 'package:tp2_genshin_list_yl/widgets/loading_widget.dart'; // -> utilisation du ListState
 
 class DetailPage extends StatefulWidget {
   const new({super.key, required this.name});
@@ -29,9 +30,7 @@ class _DetailPageState extends State<DetailPage> {
           builder: (context, characterDetailProvider, child) {
             // 1. Chargement de la page
             if (characterDetailProvider.state == ListState.loading) {
-              return Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              );
+              return LoadingWidget();
             }
 
             // 2. Erreur avec bouton pour réessayer

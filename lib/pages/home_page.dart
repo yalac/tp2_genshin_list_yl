@@ -4,6 +4,7 @@ import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
+import 'package:tp2_genshin_list_yl/widgets/loading_widget.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -26,9 +27,7 @@ class _HomePageState extends State<HomePage> {
           builder: (context, characterProvider, child) {
             // 1. Chargement de page
             if (characterProvider.state == ListState.loading) {
-              return Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              );
+              return LoadingWidget();
             }
 
             // 2. Erreur avec bouton pour réessayer
