@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
+import 'package:tp2_genshin_list_yl/widgets/character_image.dart';
 import 'package:tp2_genshin_list_yl/widgets/error_message.dart'; // -> utilisation du ListState
 
 class DetailPage extends StatefulWidget {
@@ -51,34 +52,7 @@ class _DetailPageState extends State<DetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (detail.imageUrl != null)
-                    Center(
-                      child: Image.network(
-                        detail.imageUrl!,
-                        height: 300,
-                        fit: BoxFit.contain,
-                        loadingBuilder: (context, child, progress) {
-                          if (progress == null) return child;
-                          return SizedBox(
-                            height: 300,
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                              ),
-                            ),
-                          );
-                        },
-                        errorBuilder: ((context, error, stackTrace) => SizedBox(
-                          height: 300,
-                          child: Center(
-                            child: Icon(
-                              Icons.broken_image,
-                              color: Colors.white,
-                              size: 64,
-                            ),
-                          ),
-                        )),
-                      ),
-                    ),
+                    Center(child: CharacterImage(url: detail.imageUrl!)),
                   SizedBox(height: 16),
                   Text(
                     detail.name,
