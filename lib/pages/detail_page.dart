@@ -4,6 +4,7 @@ import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 import 'package:tp2_genshin_list_yl/widgets/character_image.dart';
 import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
+import 'package:tp2_genshin_list_yl/widgets/information_line.dart';
 import 'package:tp2_genshin_list_yl/widgets/loading_widget.dart'; // -> utilisation du ListState
 
 class DetailPage extends StatefulWidget {
@@ -74,10 +75,16 @@ class _DetailPageState extends State<DetailPage> {
                     ],
                   ),
                   SizedBox(height: 12),
-                  _InfoLine(label: "Région", value: detail.region),
-                  _InfoLine(label: "Affiliation", value: detail.affiliation),
-                  _InfoLine(label: "Anniversaire", value: detail.birthday),
-                  _InfoLine(label: "Genre", value: detail.gender),
+                  InformationLine(label: "Région", value: detail.region),
+                  InformationLine(
+                    label: "Affiliation",
+                    value: detail.affiliation,
+                  ),
+                  InformationLine(
+                    label: "Anniversaire",
+                    value: detail.birthday,
+                  ),
+                  InformationLine(label: "Genre", value: detail.gender),
                   SizedBox(height: 12),
                   Text(
                     detail.description ?? "Aucune description",
@@ -94,25 +101,6 @@ class _DetailPageState extends State<DetailPage> {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-/// Une ligne « Étiquette : valeur » ; « Non renseigné » si la valeur manque.
-class _InfoLine extends StatelessWidget {
-  const _InfoLine({required this.label, required this.value});
-
-  final String label;
-  final String? value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Text(
-        "$label : ${value ?? "Non renseigné"}",
-        style: const TextStyle(color: Colors.white, fontSize: 16),
       ),
     );
   }

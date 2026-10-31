@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 // afficher les informations sur une ligne
-class InfoLine extends StatelessWidget {
-  const InfoLine({super.key, required this.label, required this.value});
+class InformationLine extends StatelessWidget {
+  const InformationLine({super.key, required this.label, required this.value});
 
   final String label;
   final String? value;
