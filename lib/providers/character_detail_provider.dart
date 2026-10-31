@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:tp2_genshin_list_yl/locator.dart';
+import 'package:tp2_genshin_list_yl/models/character_detail.dart';
+import 'package:tp2_genshin_list_yl/services/api_service.dart';
+
+enum ListState { loading, error, success}
+
+class CharacterDetailProvider extends ChangeNotifier {
+  final ApiService api = getIt<ApiService>();
+
+  CharacterDetail? _detail;
+  ListState _state = ListState.loading;
+  String _errorMessage = "";
+
+  CharacterDetail? get detail => _detail;
+  ListState get state => _state;
+  String get errorMessage => _errorMessage;
+
+  Future<void> load(String name) async {
+    _state = ListState.loading;
+    _errorMessage = "";
+    notifyListeners();
+
+    try {
+      _detail = await api.getCharacterDetail(name);
+      _state = ListState.success;
+    } catch (_) {
+      _errorMessage = 'Impossible de charger les personnages. Vérifiez votre connexion et réessayez.';
+      _state = ListState.error;
+    }
+    notifyListeners();
+  }
+}

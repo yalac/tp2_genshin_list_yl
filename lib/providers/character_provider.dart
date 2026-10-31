@@ -23,12 +23,11 @@ class CharacterProvider extends ChangeNotifier {
 
     try {
       _character = await api.getCharacters();
-      _state = ListState.success; // liste vide possible : la page la gère
+      _state = ListState.success;
     } on Exception catch (e) {
       _errorMessage = e.toString();
       _state = ListState.error;
     } catch (_) {
-      // Pas de connexion, délai dépassé, JSON invalide... : un seul message
       _errorMessage = 'Impossible de charger les personnages. Vérifiez votre connexion et réessayez.';
       _state = ListState.error;
     }
