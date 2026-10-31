@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tp2_genshin_list_yl/models/characters_list.dart';
-import 'package:tp2_genshin_list_yl/services/characters_api.dart';
+import 'package:provider/provider.dart';
+import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -10,15 +10,6 @@ class HomePages extends StatefulWidget {
 }
 
 class _HomePagesState extends State<HomePages> {
-  late Future<List<Character>> charactersFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    // L'appel à l'API est lancé UNE seule fois, à la création de l'écran
-    //charactersFuture = getListCharacterFromApi();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,34 +19,61 @@ class _HomePagesState extends State<HomePages> {
       ),
       body: Container(
         color: Colors.deepPurple,
-        child: FutureBuilder<List<Character>>(
-          future: charactersFuture,
-          builder: (context, snapshot) {
-            // 1. En attente de la réponse du serveur
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator());
+        child: Consumer<CharacterProvider>(
+          builder: (context, characterProvider, child) {
+            // 1. Chargement de page
+            if (characterProvider.state == ListState.loading) {
+              return Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              );
             }
-            // 2. Erreur, ou liste vide (getListCharactersFromApi retourne [] en cas d'échec)
-            if (snapshot.hasError ||
-                !snapshot.hasData ||
-                snapshot.data!.isEmpty) {
-              return const Center(
+
+            // 2. Erreur avec bouton pour réessayer
+            if (characterProvider.state == ListState.error) {
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      characterProvider.errorMessage,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: () => context.read<CharacterProvider>().load(),
+                      child: Text("Réessayer"),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            // 3. Cas de liste vide
+            if (characterProvider.character.isEmpty) {
+              return Center(
                 child: Text(
-                  'Impossible de charger les personnages',
+                  "Aucun personnage trouvé",
                   style: TextStyle(color: Colors.white),
                 ),
               );
             }
-            // 3. Succès : on affiche les noms des characters de l'API
-            return ListView.builder(
-              itemCount: snapshot.data!.length,
-              itemBuilder: (context, index) {
-                final character = snapshot.data![index];
-                return Text(
-                  character.name ?? 'Nom inconnu',
-                  style: const TextStyle(color: Colors.white, fontSize: 18),
-                );
-              },
+
+            // 4. Réussi et donc affichage de la liste
+            return RefreshIndicator(
+              onRefresh: characterProvider.load,
+              child: ListView.builder(
+                itemCount: characterProvider.character.length,
+                itemBuilder: (context, index) {
+                  final character = characterProvider.character[index];
+                  return ListTile(
+                    title: Text(
+                      character.name ?? "Nom pas enregistré",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  );
+                },
+              ),
             );
           },
         ),
