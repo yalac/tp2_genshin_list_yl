@@ -8,6 +8,7 @@ class CharactersApi implements ApiService {
   final http.Client client;
 
   @override
+  // avoir la liste des noms des personnages
   Future<List<Character>> getCharacters() async {
     final url = Uri.https('genshin-db-api.vercel.app', '/api/v5/characters', {
       'query': 'names',
@@ -18,7 +19,9 @@ class CharactersApi implements ApiService {
     if (response.statusCode == 200) {
       return characterFromJson(response.body);
     } else {
-      throw Exception("Le serveur a répondu avec une erreur (code ${response.statusCode})");
+      throw Exception(
+        "Le serveur a répondu avec une erreur (code ${response.statusCode})",
+      );
     }
   }
 }
