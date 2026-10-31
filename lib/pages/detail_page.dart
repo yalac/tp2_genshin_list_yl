@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
-import 'package:tp2_genshin_list_yl/providers/character_provider.dart'; // -> utilisation du ListState
+import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
+import 'package:tp2_genshin_list_yl/widgets/error_message.dart'; // -> utilisation du ListState
 
 class DetailPage extends StatefulWidget {
   const new({super.key, required this.name});
@@ -33,25 +34,12 @@ class _DetailPageState extends State<DetailPage> {
             }
 
             // 2. Erreur avec bouton pour réessayer
-            if (characterDetailProvider.state == ListState.error) {
-              return Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      characterDetailProvider.errorMessage,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    SizedBox(height: 10),
-                    ElevatedButton(
-                      onPressed: () => context
-                          .read<CharacterDetailProvider>()
-                          .load(widget.name),
-                      child: Text("Réessayer"),
-                    ),
-                  ],
-                ),
+            if (characterDetailProvider.state == ListState.error ||
+                characterDetailProvider.detail == null) {
+              return ErrorMessage(
+                message: characterDetailProvider.errorMessage,
+                onRetry: () =>
+                    context.read<CharacterDetailProvider>().load(widget.name),
               );
             }
 

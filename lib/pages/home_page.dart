@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
+import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -32,22 +33,9 @@ class _HomePageState extends State<HomePage> {
 
             // 2. Erreur avec bouton pour réessayer
             if (characterProvider.state == ListState.error) {
-              return Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      characterProvider.errorMessage,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    SizedBox(height: 10),
-                    ElevatedButton(
-                      onPressed: () => context.read<CharacterProvider>().load(),
-                      child: Text("Réessayer"),
-                    ),
-                  ],
-                ),
+              return ErrorMessage(
+                message: characterProvider.errorMessage,
+                onRetry: () => context.read<CharacterProvider>().load(),
               );
             }
 
