@@ -82,7 +82,7 @@ class _HomePageState extends State<HomePage> {
                               builder: (_) => ChangeNotifierProvider(
                                 create: (_) =>
                                     CharacterDetailProvider()..load(name),
-                                child: DetailPage(),
+                                child: DetailPage(name: name),
                               ),
                             ),
                           ),
