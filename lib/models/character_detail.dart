@@ -40,7 +40,7 @@ class CharacterDetail {
       birthday: json["birthday"],
       gender: json["gender"],
       fandomUrl: url is Map ? url["fandom"] : null,
-      imageUrl: images is Map ? (images["portrait"] ?? images["card"]) : null,
+      imageUrl: images is Map ? images["hoyowiki_icon"] : null,
     );
   }
 }
