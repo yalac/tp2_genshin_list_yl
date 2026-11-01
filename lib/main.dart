@@ -1,10 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:tp2_genshin_list_yl/locator.dart';
 import 'package:tp2_genshin_list_yl/pages/home_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Nécessaire uniquement pour les applications de bureau
+  if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  }
+
   setupLocator();
   runApp(GenshinListApp());
 }
