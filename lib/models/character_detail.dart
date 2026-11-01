@@ -1,5 +1,6 @@
 class CharacterDetail {
   CharacterDetail({
+    required this.id,
     required this.name,
     this.elementText,
     this.weaponText,
@@ -13,6 +14,7 @@ class CharacterDetail {
     this.imageUrl,
   });
 
+  final int id;
   final String name;
   final String? elementText;
   final String? weaponText;
@@ -30,15 +32,16 @@ class CharacterDetail {
     final url = json["url"];
 
     return CharacterDetail(
+      id: json["id"] as int,
       name: json["name"] ?? "Nom pas enregistré",
-      elementText: json["elementText"],
-      weaponText: json["weaponText"],
+      elementText: json["elementText"] ?? "Element pas enregistré",
+      weaponText: json["weaponText"] ?? "Arme pas enregistré",
       rarity: json["rarity"] is num ? (json["rarity"] as num).toInt() : null,
-      region: json["region"],
-      affiliation: json["affiliation"],
-      description: json["description"],
-      birthday: json["birthday"],
-      gender: json["gender"],
+      region: json["region"] ?? "Région pas enregistré",
+      affiliation: json["affiliation"] ?? "Affiliation pas enregistré",
+      description: json["description"] ?? "Description pas enregistré",
+      birthday: json["birthday"] ?? "Anniversaire pas enregistré",
+      gender: json["gender"] ?? "Genre pas enregistré",
       fandomUrl: url is Map ? url["fandom"] : null,
       imageUrl: images is Map ? images["hoyowiki_icon"] : null,
     );
