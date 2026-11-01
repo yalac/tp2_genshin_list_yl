@@ -2,7 +2,7 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:tp2_genshin_list_yl/models/favorite.dart';
 
-class DatabaseService {
+class GenshinImpactDatabase {
   Database? _database;
 
   Future<Database> get database async {
