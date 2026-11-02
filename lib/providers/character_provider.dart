@@ -3,9 +3,13 @@ import 'package:tp2_genshin_list_yl/locator.dart';
 import 'package:tp2_genshin_list_yl/models/characters_list.dart';
 import 'package:tp2_genshin_list_yl/services/api_service.dart';
 
-enum ListState { loading, error, success}
+enum ListState { loading, error, success }
 
 class CharacterProvider extends ChangeNotifier {
+  CharacterProvider() {
+    load();
+  }
+
   final ApiService api = getIt<ApiService>();
 
   List<Character> _character = [];
