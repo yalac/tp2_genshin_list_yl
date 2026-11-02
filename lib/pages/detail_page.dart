@@ -23,6 +23,13 @@ class _DetailPageState extends State<DetailPage> {
       appBar: AppBar(
         title: Text("Détail de ${widget.name}"),
         backgroundColor: Colors.purpleAccent,
+        actions: [
+          // Permet au bouton de favori de lire le détail
+          Consumer<CharacterDetailProvider>(
+            builder: (context, characterDetailProvider, child) =>
+                FavoriteButton(detail: characterDetailProvider.detail),
+          ),
+        ],
       ),
       body: Container(
         color: Colors.deepPurple,
