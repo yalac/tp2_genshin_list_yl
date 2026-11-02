@@ -4,6 +4,7 @@ import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 import 'package:tp2_genshin_list_yl/widgets/character_image.dart';
 import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
+import 'package:tp2_genshin_list_yl/widgets/favorite_button.dart';
 import 'package:tp2_genshin_list_yl/widgets/information_line.dart';
 import 'package:tp2_genshin_list_yl/widgets/loading_widget.dart'; // -> utilisation du ListState
 
