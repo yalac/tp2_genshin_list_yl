@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:tp2_genshin_list_yl/locator.dart';
-import 'package:tp2_genshin_list_yl/pages/home_page.dart';
+import 'package:tp2_genshin_list_yl/pages/navigation_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/favorite_provider.dart';
 
@@ -34,7 +34,10 @@ class GenshinListApp extends StatelessWidget {
           create: (_) => FavoriteProvider(),
         ),
       ],
-      child: MaterialApp(debugShowCheckedModeBanner: false, home: HomePage()),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: NavigationPage(),
+      ),
     );
   }
 }
