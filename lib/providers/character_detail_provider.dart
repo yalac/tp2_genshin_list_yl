@@ -5,6 +5,14 @@ import 'package:tp2_genshin_list_yl/providers/character_provider.dart'; // -> po
 import 'package:tp2_genshin_list_yl/services/api_service.dart';
 
 class CharacterDetailProvider extends ChangeNotifier {
+  CharacterDetailProvider();
+
+  // Character dans la base déjà connu
+  CharacterDetailProvider.fromDetail(CharacterDetail detail) {
+    _detail = detail;
+    _state = ListState.success;
+  }
+
   final ApiService api = getIt<ApiService>();
 
   CharacterDetail? _detail;
