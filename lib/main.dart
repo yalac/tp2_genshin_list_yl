@@ -6,6 +6,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:tp2_genshin_list_yl/locator.dart';
 import 'package:tp2_genshin_list_yl/pages/home_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
+import 'package:tp2_genshin_list_yl/providers/favorite_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +28,10 @@ class GenshinListApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<CharacterProvider>(
-          create: (_) => CharacterProvider()..load(),
+          create: (_) => CharacterProvider(),
+        ),
+        ChangeNotifierProvider<FavoriteProvider>(
+          create: (_) => FavoriteProvider(),
         ),
       ],
       child: MaterialApp(debugShowCheckedModeBanner: false, home: HomePage()),
