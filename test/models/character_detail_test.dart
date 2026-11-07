@@ -1,24 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tp2_genshin_list_yl/models/character_detail.dart';
+import 'package:tp2_genshin_list_yl/utils/helper.dart';
 
 void main() {
   group('CharacterDetail modèle', () {
-    test('fromJson relit une réponse complète de l\'API', () {
+    test('fromJson relit une réponse complète', () {
       // Arrange : le JSON que le serveur renverrait
-      final json = {
-        'id': 10000038,
-        'name': 'Albedo',
-        'elementText': 'Géo',
-        'weaponText': 'Épée',
-        'rarity': 5,
-        'region': 'Mondstadt',
-        'affiliation': 'Chevaliers de Favonius',
-        'description': 'Un alchimiste.',
-        'birthday': '13 septembre',
-        'gender': 'Homme',
-        'images': {'hoyowiki_icon': 'https://example.test/icon.png'},
-        'url': {'fandom': 'https://example.test/wiki/Albedo'},
-      };
+      final json = getFakeDetailJson();
       // Act
       final detail = CharacterDetail.fromJson(json);
       // Assert
@@ -32,8 +20,8 @@ void main() {
       expect(detail.description, 'Un alchimiste.');
       expect(detail.birthday, '13 septembre');
       expect(detail.gender, 'Homme');
-      expect(detail.imageUrl, 'https://example.test/icon.png');
       expect(detail.fandomUrl, 'https://example.test/wiki/Albedo');
+      expect(detail.imageUrl, 'https://example.test/albedo.png');
     });
 
     test('fromJson met un texte par défaut quand un champ manque', () {
@@ -42,27 +30,34 @@ void main() {
       // Act
       final detail = CharacterDetail.fromJson(json);
       // Assert
+      expect(detail.id, 1);
       expect(detail.name, 'Nom pas enregistré');
+      expect(detail.elementText, 'Element pas enregistré');
       expect(detail.weaponText, 'Arme pas enregistré');
+      expect(detail.region, 'Région pas enregistré');
+      expect(detail.affiliation, 'Affiliation pas enregistré');
       expect(detail.description, 'Description pas enregistré');
-      // Ces champs n'ont pas de texte par défaut donc ils doivent être null
+      expect(detail.birthday, 'Anniversaire pas enregistré');
+      expect(detail.gender, 'Genre pas enregistré');
+      // Ces champs n'ont pas de texte par défaut : ils doivent être null
       expect(detail.rarity, isNull);
-      expect(detail.imageUrl, isNull);
       expect(detail.fandomUrl, isNull);
+      expect(detail.imageUrl, isNull);
     });
 
     test('fromJson met la rareté à null si ce n\'est pas un nombre', () {
       // Arrange
-      final json = {'id': 1, 'rarity': 'cinq'};
+      final json = getFakeDetailJson()..['rarity'] = 'cinq';
       // Act
       final detail = CharacterDetail.fromJson(json);
       // Assert
       expect(detail.rarity, isNull);
+      expect(detail.name, 'Albedo');
     });
 
     test('fromJson lance une erreur si l\'id manque', () {
       // Arrange
-      final json = {'name': 'Albedo'};
+      final json = getFakeDetailJson()..remove('id');
       // Act + Assert
       expect(() => CharacterDetail.fromJson(json), throwsA(isA<TypeError>()));
     });
