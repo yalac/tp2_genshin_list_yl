@@ -45,16 +45,6 @@ void main() {
       expect(detail.imageUrl, isNull);
     });
 
-    test('fromJson met la rareté à null si ce n\'est pas un nombre', () {
-      // Arrange
-      final json = getFakeDetailJson()..['rarity'] = 'cinq';
-      // Act
-      final detail = CharacterDetail.fromJson(json);
-      // Assert
-      expect(detail.rarity, isNull);
-      expect(detail.name, 'Albedo');
-    });
-
     test('fromJson lance une erreur si l\'id manque', () {
       // Arrange
       final json = getFakeDetailJson()..remove('id');

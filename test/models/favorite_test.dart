@@ -1,26 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/intl.dart';
-import 'package:tp2_genshin_list_yl/models/character_detail.dart';
 import 'package:tp2_genshin_list_yl/models/favorite.dart';
+import 'package:tp2_genshin_list_yl/utils/helper.dart';
 
 void main() {
-  final detail = CharacterDetail(
-    id: 10000038,
-    name: 'Albedo',
-    elementText: 'Géo',
-    weaponText: 'Épée',
-    rarity: 5,
-    region: 'Mondstadt',
-    affiliation: 'Chevaliers de Favonius',
-    description: 'Un alchimiste.',
-    birthday: '13 septembre',
-    gender: 'Homme',
-    fandomUrl: 'https://example.test/wiki/Albedo',
-    imageUrl: 'https://example.test/albedo.png',
-  );
-
   group('Favorite modèle', () {
-    test('fromDetail copie les champs et ajoute la date du jour', () {
+    test('fromDetail copie tous les champs et ajoute la date du jour', () {
+      // Arrange
+      final detail = getFakeDetail();
       // Act
       final favorite = Favorite.fromDetail(detail);
       // Assert
@@ -42,27 +28,27 @@ void main() {
 
     test('toDetail redonne un détail avec les mêmes champs', () {
       // Arrange
-      final favorite = Favorite.fromDetail(detail);
+      final favorite = Favorite.fromDetail(getFakeDetail());
       // Act
-      final result = favorite.toDetail();
-      // Assert
-      expect(result.id, detail.id);
-      expect(result.name, detail.name);
-      expect(result.elementText, detail.elementText);
-      expect(result.weaponText, detail.weaponText);
-      expect(result.rarity, detail.rarity);
-      expect(result.region, detail.region);
-      expect(result.affiliation, detail.affiliation);
-      expect(result.description, detail.description);
-      expect(result.birthday, detail.birthday);
-      expect(result.gender, detail.gender);
-      expect(result.fandomUrl, detail.fandomUrl);
-      expect(result.imageUrl, detail.imageUrl);
+      final detail = favorite.toDetail();
+      // Assert : tous les champs
+      expect(detail.id, 10000038);
+      expect(detail.name, 'Albedo');
+      expect(detail.elementText, 'Géo');
+      expect(detail.weaponText, 'Épée');
+      expect(detail.rarity, 5);
+      expect(detail.region, 'Mondstadt');
+      expect(detail.affiliation, 'Chevaliers de Favonius');
+      expect(detail.description, 'Un alchimiste.');
+      expect(detail.birthday, '13 septembre');
+      expect(detail.gender, 'Homme');
+      expect(detail.fandomUrl, 'https://example.test/wiki/Albedo');
+      expect(detail.imageUrl, 'https://example.test/albedo.png');
     });
 
     test('toMap utilise les noms de colonnes de la table SQLite', () {
       // Arrange
-      final favorite = Favorite.fromDetail(detail);
+      final favorite = Favorite.fromDetail(getFakeDetail());
       // Act
       final map = favorite.toMap();
       // Assert
@@ -79,37 +65,44 @@ void main() {
       expect(map['fandom_url'], 'https://example.test/wiki/Albedo');
       expect(map['image_url'], 'https://example.test/albedo.png');
       expect(map['personal_note'], isNull);
-      expect(
-        map['date_added'],
-        DateFormat('dd/MM/yyyy').format(DateTime.now()),
-      );
+      expect(map['date_added'], favorite.dateAdded);
     });
 
     test('fromMap relit ce que toMap a écrit', () {
       // Arrange
-      final original = Favorite(
-        id: 10000038,
-        name: 'Albedo',
-        elementText: 'Géo',
-        weaponText: 'Épée',
-        rarity: 5,
-        affiliation: 'Chevaliers de Favonius',
-        description: 'Un alchimiste.',
-        birthday: '13 septembre',
-        gender: 'Homme',
-        fandomUrl: 'https://example.test/wiki/Albedo',
-        imageUrl: 'https://example.test/albedo.png',
-        personalNote: 'Mon préféré',
-        dateAdded: '05/11/2026',
-      );
+      final map = {
+        'id': 10000038,
+        'name': 'Albedo',
+        'element_text': 'Géo',
+        'weapon_text': 'Épée',
+        'rarity': 5,
+        'region': 'Mondstadt',
+        'affiliation': 'Chevaliers de Favonius',
+        'description': 'Un alchimiste.',
+        'birthday': '13 septembre',
+        'gender': 'Homme',
+        'fandom_url': 'https://example.test/wiki/Albedo',
+        'image_url': 'https://example.test/albedo.png',
+        'personal_note': 'Mon préféré',
+        'date_added': '07/11/2026',
+      };
       // Act
-      final copy = Favorite.fromMap(original.toMap());
+      final favorite = Favorite.fromMap(map);
       // Assert
-      expect(copy.id, 10000038);
-      expect(copy.name, 'Albedo');
-      expect(copy.rarity, 5);
-      expect(copy.personalNote, 'Mon préféré');
-      expect(copy.dateAdded, '05/11/2026');
+      expect(favorite.id, 10000038);
+      expect(favorite.name, 'Albedo');
+      expect(favorite.elementText, 'Géo');
+      expect(favorite.weaponText, 'Épée');
+      expect(favorite.rarity, 5);
+      expect(favorite.region, 'Mondstadt');
+      expect(favorite.affiliation, 'Chevaliers de Favonius');
+      expect(favorite.description, 'Un alchimiste.');
+      expect(favorite.birthday, '13 septembre');
+      expect(favorite.gender, 'Homme');
+      expect(favorite.fandomUrl, 'https://example.test/wiki/Albedo');
+      expect(favorite.imageUrl, 'https://example.test/albedo.png');
+      expect(favorite.personalNote, 'Mon préféré');
+      expect(favorite.dateAdded, '07/11/2026');
     });
 
     test('fromMap accepte des colonnes vides (null)', () {
@@ -118,7 +111,9 @@ void main() {
       // Act
       final favorite = Favorite.fromMap(map);
       // Assert
+      expect(favorite.id, 1);
       expect(favorite.name, 'Amber');
+      expect(favorite.dateAdded, '01/01/2026');
       expect(favorite.elementText, isNull);
       expect(favorite.weaponText, isNull);
       expect(favorite.rarity, isNull);

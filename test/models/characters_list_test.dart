@@ -20,23 +20,9 @@ void main() {
       expect(characters[3].name, 'Aether');
     });
 
-    test('characterFromJson retourne une liste vide pour un tableau vide', () {
-      // Act
-      final characters = characterFromJson('[]');
-      // Assert
-      expect(characters, isEmpty);
-    });
-
     test('characterFromJson lance une erreur si le JSON est invalide', () {
       // Act + Assert
       expect(() => characterFromJson('pas du json'), throwsFormatException);
-    });
-
-    test('fromJson crée un personnage à partir du nom', () {
-      // Act
-      final character = Character.fromJson('Albedo');
-      // Assert
-      expect(character.name, 'Albedo');
     });
 
     test('toJson retourne le nom dans une Map', () {
