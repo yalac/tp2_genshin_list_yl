@@ -44,12 +44,9 @@ class _FavoritePageState extends State<FavoritePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Mes favoris"),
-        backgroundColor: Colors.deepPurpleAccent,
-      ),
+      appBar: AppBar(title: const Text("Mes favoris")),
       body: Container(
-        color: Colors.deepPurple,
+        color: Theme.of(context).scaffoldBackgroundColor,
         width: double.infinity,
         child: Consumer<FavoriteProvider>(
           builder: (context, favoriteProvider, child) {
