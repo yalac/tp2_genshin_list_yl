@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
+import 'package:tp2_genshin_list_yl/utils/character_list_filtres.dart';
+import 'package:tp2_genshin_list_yl/widgets/character_favorite_button.dart';
 import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
 import 'package:tp2_genshin_list_yl/widgets/loading_widget.dart';
 
@@ -14,6 +16,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  String _query = "";
+  bool _ascending = true;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,33 +54,87 @@ class _HomePageState extends State<HomePage> {
             }
 
             // 4. Réussi et donc affichage de la liste
-            return RefreshIndicator(
-              onRefresh: characterProvider.load,
-              child: ListView.builder(
-                itemCount: characterProvider.character.length,
-                itemBuilder: (context, index) {
-                  final character = characterProvider.character[index];
-                  final name = character.name;
-                  return ListTile(
-                    title: Text(
-                      character.name ?? "Nom pas enregistré",
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    onTap: name == null
-                        ? null
-                        : () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ChangeNotifierProvider(
-                                create: (_) =>
-                                    CharacterDetailProvider()..load(name),
-                                child: DetailPage(name: name),
-                              ),
+            final charactersSort = sortCharactersByName(
+              filterCharactersByName(characterProvider.character, _query),
+              ascending: _ascending,
+            );
+
+            return Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          onChanged: (value) => setState(() => _query = value),
+                          style: TextStyle(color: Colors.white),
+                          decoration: InputDecoration(
+                            hintText: "Rechercher un personnage",
+                            hintStyle: TextStyle(color: Colors.white70),
+                            prefixIcon: Icon(
+                              Icons.search,
+                              color: Colors.white70,
                             ),
+                            filled: true,
+                            fillColor: Colors.white12,
                           ),
-                  );
-                },
-              ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () =>
+                            setState(() => _ascending = !_ascending),
+                        child: Text(
+                          _ascending ? "A → Z" : "Z → A",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: charactersSort.isEmpty
+                      ? Center(
+                          child: Text(
+                            "Aucun personnage ne correspond à la recherche",
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        )
+                      : RefreshIndicator(
+                          onRefresh: characterProvider.load,
+                          child: ListView.builder(
+                            itemCount: charactersSort.length,
+                            itemBuilder: (context, index) {
+                              final character = charactersSort[index];
+                              final name = character.name;
+                              return ListTile(
+                                title: Text(
+                                  character.name ?? "Nom pas enregistré",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                trailing: name == null
+                                    ? null
+                                    : CharacterFavoriteButton(name: name),
+                                onTap: name == null
+                                    ? null
+                                    : () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) =>
+                                              ChangeNotifierProvider(
+                                                create: (_) =>
+                                                    CharacterDetailProvider()
+                                                      ..load(name),
+                                                child: DetailPage(name: name),
+                                              ),
+                                        ),
+                                      ),
+                              );
+                            },
+                          ),
+                        ),
+                ),
+              ],
             );
           },
         ),
