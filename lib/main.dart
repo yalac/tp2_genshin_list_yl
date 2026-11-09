@@ -8,6 +8,7 @@ import 'package:tp2_genshin_list_yl/pages/navigation_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/favorite_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/settings_provider.dart';
+import 'package:tp2_genshin_list_yl/utils/app_themes.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,9 +39,14 @@ class GenshinListApp extends StatelessWidget {
           create: (_) => SettingsProvider(),
         ),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: NavigationPage(),
+      child: Consumer<SettingsProvider>(
+        builder: (context, settings, child) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: lightTheme,
+          darkTheme: darkTheme,
+          themeMode: settings.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          home: settings.isLoaded ? NavigationPage() : Scaffold(),
+        ),
       ),
     );
   }
