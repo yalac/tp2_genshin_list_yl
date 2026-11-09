@@ -9,7 +9,7 @@ import 'package:tp2_genshin_list_yl/widgets/information_line.dart';
 import 'package:tp2_genshin_list_yl/widgets/loading_widget.dart'; // -> utilisation du ListState
 
 class DetailPage extends StatefulWidget {
-  const new({super.key, required this.name});
+  const DetailPage({super.key, required this.name});
 
   final String name;
 
