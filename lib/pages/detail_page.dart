@@ -23,7 +23,6 @@ class _DetailPageState extends State<DetailPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Détail de ${widget.name}"),
-        backgroundColor: Colors.purpleAccent,
         actions: [
           // Permet au bouton de favori de lire le détail
           Consumer<CharacterDetailProvider>(
@@ -33,7 +32,7 @@ class _DetailPageState extends State<DetailPage> {
         ],
       ),
       body: Container(
-        color: Colors.deepPurple,
+        color: Theme.of(context).scaffoldBackgroundColor,
         width: double.infinity,
         child: Consumer<CharacterDetailProvider>(
           builder: (context, characterDetailProvider, child) {
