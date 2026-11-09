@@ -22,12 +22,9 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Listes Personnages Genshin Impact'),
-        backgroundColor: Colors.deepPurpleAccent,
-      ),
+      appBar: AppBar(title: Text('Listes Personnages Genshin Impact')),
       body: Container(
-        color: Colors.deepPurple,
+        color: Theme.of(context).scaffoldBackgroundColor,
         child: Consumer<CharacterProvider>(
           builder: (context, characterProvider, child) {
             // 1. Chargement de page
