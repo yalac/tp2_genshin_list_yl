@@ -3,6 +3,7 @@ import 'package:tp2_genshin_list_yl/locator.dart';
 import 'package:tp2_genshin_list_yl/models/character_detail.dart';
 import 'package:tp2_genshin_list_yl/models/favorite.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart'; // -> pour le ListState
+import 'package:tp2_genshin_list_yl/services/api_service.dart';
 import 'package:tp2_genshin_list_yl/services/genshin_impact_database.dart';
 
 class FavoriteProvider extends ChangeNotifier {
@@ -11,6 +12,8 @@ class FavoriteProvider extends ChangeNotifier {
   }
   // Service avec get_it
   final GenshinImpactDatabase _database = getIt<GenshinImpactDatabase>();
+  final ApiService _api = getIt<ApiService>();
+  final Set<String> _pending = {};
   List<Favorite> _favorites = [];
   ListState _state = ListState.loading;
   String _errorMessage = "";
@@ -20,6 +23,14 @@ class FavoriteProvider extends ChangeNotifier {
 
   bool isFavorite(int id) {
     return _favorites.any((favorite) => favorite.id == id);
+  }
+
+  bool isFavoriteName(String name) {
+    return _favorites.any((favorite) => favorite.name == name);
+  }
+
+  bool isPending(String name) {
+    return _pending.contains(name);
   }
 
   Future<void> load() async {
@@ -34,6 +45,29 @@ class FavoriteProvider extends ChangeNotifier {
       await remove(character.id);
     } else {
       await add(Favorite.fromDetail(character));
+    }
+  }
+
+  Future<bool> toggleByName(String name) async {
+    final matches = _favorites.where((favorite) => favorite.name == name);
+    if (matches.isNotEmpty) {
+      await remove(matches.first.id);
+      return true;
+    }
+
+    _pending.add(name);
+    notifyListeners();
+    try {
+      final detail = await _api.getCharacterDetail(name);
+      if (!isFavorite(detail.id)) {
+        await add(Favorite.fromDetail(detail));
+      }
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      _pending.remove(name);
+      notifyListeners();
     }
   }
 
