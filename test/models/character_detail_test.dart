@@ -13,13 +13,13 @@ void main() {
       expect(detail.id, 10000038);
       expect(detail.name, 'Albedo');
       expect(detail.elementText, 'Géo');
-      expect(detail.weaponText, 'Épée');
+      expect(detail.weaponText, 'Sword');
       expect(detail.rarity, 5);
       expect(detail.region, 'Mondstadt');
-      expect(detail.affiliation, 'Chevaliers de Favonius');
-      expect(detail.description, 'Un alchimiste.');
-      expect(detail.birthday, '13 septembre');
-      expect(detail.gender, 'Homme');
+      expect(detail.affiliation, 'Knights of Favonius');
+      expect(detail.description, 'An alchemist');
+      expect(detail.birthday, 'September 13');
+      expect(detail.gender, 'Male');
       expect(detail.fandomUrl, 'https://example.test/wiki/Albedo');
       expect(detail.imageUrl, 'https://example.test/albedo.png');
     });
