@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
 import 'package:tp2_genshin_list_yl/providers/character_detail_provider.dart';
 import 'package:tp2_genshin_list_yl/providers/character_provider.dart';
+import 'package:tp2_genshin_list_yl/providers/settings_provider.dart';
 import 'package:tp2_genshin_list_yl/utils/character_list_filtres.dart';
 import 'package:tp2_genshin_list_yl/widgets/character_favorite_button.dart';
 import 'package:tp2_genshin_list_yl/widgets/error_message.dart';
@@ -17,7 +18,13 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   String _query = "";
-  bool _ascending = true;
+  late bool _ascending;
+
+  @override
+  void initState() {
+    super.initState();
+    _ascending = context.read<SettingsProvider>().sortAscending;
+  }
 
   @override
   Widget build(BuildContext context) {
