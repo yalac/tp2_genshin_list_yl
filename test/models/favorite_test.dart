@@ -23,7 +23,10 @@ void main() {
       expect(favorite.fandomUrl, 'https://example.test/wiki/Albedo');
       expect(favorite.imageUrl, 'https://example.test/albedo.png');
       expect(favorite.personalNote, isNull);
-      expect(favorite.dateAdded, matches(RegExp(r'^\d{2}/\d{2}/\d{4}$')));
+      expect(
+        favorite.dateAdded,
+        matches(RegExp(r'^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$')),
+      );
     });
 
     test('toDetail redonne un détail avec les mêmes champs', () {
@@ -84,7 +87,7 @@ void main() {
         'fandom_url': 'https://example.test/wiki/Albedo',
         'image_url': 'https://example.test/albedo.png',
         'personal_note': 'Mon préféré',
-        'date_added': '07/11/2026',
+        'date_added': '2026-11-09 21:50:00',
       };
       // Act
       final favorite = Favorite.fromMap(map);
@@ -102,18 +105,22 @@ void main() {
       expect(favorite.fandomUrl, 'https://example.test/wiki/Albedo');
       expect(favorite.imageUrl, 'https://example.test/albedo.png');
       expect(favorite.personalNote, 'Mon préféré');
-      expect(favorite.dateAdded, '07/11/2026');
+      expect(favorite.dateAdded, '2026-11-09 21:50:00');
     });
 
     test('fromMap accepte des colonnes vides (null)', () {
       // Arrange : seulement les colonnes obligatoires
-      final map = {'id': 1, 'name': 'Amber', 'date_added': '01/01/2026'};
+      final map = {
+        'id': 1,
+        'name': 'Amber',
+        'date_added': '2026-11-09 21:50:00',
+      };
       // Act
       final favorite = Favorite.fromMap(map);
       // Assert
       expect(favorite.id, 1);
       expect(favorite.name, 'Amber');
-      expect(favorite.dateAdded, '01/01/2026');
+      expect(favorite.dateAdded, '2026-11-09 21:50:00');
       expect(favorite.elementText, isNull);
       expect(favorite.weaponText, isNull);
       expect(favorite.rarity, isNull);
