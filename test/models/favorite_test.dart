@@ -13,13 +13,13 @@ void main() {
       expect(favorite.id, 10000038);
       expect(favorite.name, 'Albedo');
       expect(favorite.elementText, 'Géo');
-      expect(favorite.weaponText, 'Épée');
+      expect(favorite.weaponText, 'Sword');
       expect(favorite.rarity, 5);
       expect(favorite.region, 'Mondstadt');
-      expect(favorite.affiliation, 'Chevaliers de Favonius');
-      expect(favorite.description, 'Un alchimiste.');
-      expect(favorite.birthday, '13 septembre');
-      expect(favorite.gender, 'Homme');
+      expect(favorite.affiliation, 'Knights of Favonius');
+      expect(favorite.description, 'An alchemist');
+      expect(favorite.birthday, 'September 13');
+      expect(favorite.gender, 'Male');
       expect(favorite.fandomUrl, 'https://example.test/wiki/Albedo');
       expect(favorite.imageUrl, 'https://example.test/albedo.png');
       expect(favorite.personalNote, isNull);
@@ -38,13 +38,13 @@ void main() {
       expect(detail.id, 10000038);
       expect(detail.name, 'Albedo');
       expect(detail.elementText, 'Géo');
-      expect(detail.weaponText, 'Épée');
+      expect(detail.weaponText, 'Sword');
       expect(detail.rarity, 5);
       expect(detail.region, 'Mondstadt');
-      expect(detail.affiliation, 'Chevaliers de Favonius');
-      expect(detail.description, 'Un alchimiste.');
-      expect(detail.birthday, '13 septembre');
-      expect(detail.gender, 'Homme');
+      expect(detail.affiliation, 'Knights of Favonius');
+      expect(detail.description, 'An alchemist');
+      expect(detail.birthday, 'September 13');
+      expect(detail.gender, 'Male');
       expect(detail.fandomUrl, 'https://example.test/wiki/Albedo');
       expect(detail.imageUrl, 'https://example.test/albedo.png');
     });
@@ -58,13 +58,13 @@ void main() {
       expect(map['id'], 10000038);
       expect(map['name'], 'Albedo');
       expect(map['element_text'], 'Géo');
-      expect(map['weapon_text'], 'Épée');
+      expect(map['weapon_text'], 'Sword');
       expect(map['rarity'], 5);
       expect(map['region'], 'Mondstadt');
-      expect(map['affiliation'], 'Chevaliers de Favonius');
-      expect(map['description'], 'Un alchimiste.');
-      expect(map['birthday'], '13 septembre');
-      expect(map['gender'], 'Homme');
+      expect(map['affiliation'], 'Knights of Favonius');
+      expect(map['description'], 'An alchemist');
+      expect(map['birthday'], 'September 13');
+      expect(map['gender'], 'Male');
       expect(map['fandom_url'], 'https://example.test/wiki/Albedo');
       expect(map['image_url'], 'https://example.test/albedo.png');
       expect(map['personal_note'], isNull);
@@ -77,13 +77,13 @@ void main() {
         'id': 10000038,
         'name': 'Albedo',
         'element_text': 'Géo',
-        'weapon_text': 'Épée',
+        'weapon_text': 'Sword',
         'rarity': 5,
         'region': 'Mondstadt',
-        'affiliation': 'Chevaliers de Favonius',
-        'description': 'Un alchimiste.',
-        'birthday': '13 septembre',
-        'gender': 'Homme',
+        'affiliation': 'Knights of Favonius',
+        'description': 'An alchemist',
+        'birthday': 'September 13',
+        'gender': 'Male',
         'fandom_url': 'https://example.test/wiki/Albedo',
         'image_url': 'https://example.test/albedo.png',
         'personal_note': 'Mon préféré',
@@ -95,13 +95,13 @@ void main() {
       expect(favorite.id, 10000038);
       expect(favorite.name, 'Albedo');
       expect(favorite.elementText, 'Géo');
-      expect(favorite.weaponText, 'Épée');
+      expect(favorite.weaponText, 'Sword');
       expect(favorite.rarity, 5);
       expect(favorite.region, 'Mondstadt');
-      expect(favorite.affiliation, 'Chevaliers de Favonius');
-      expect(favorite.description, 'Un alchimiste.');
-      expect(favorite.birthday, '13 septembre');
-      expect(favorite.gender, 'Homme');
+      expect(favorite.affiliation, 'Knights of Favonius');
+      expect(favorite.description, 'An alchemist');
+      expect(favorite.birthday, 'September 13');
+      expect(favorite.gender, 'Male');
       expect(favorite.fandomUrl, 'https://example.test/wiki/Albedo');
       expect(favorite.imageUrl, 'https://example.test/albedo.png');
       expect(favorite.personalNote, 'Mon préféré');
