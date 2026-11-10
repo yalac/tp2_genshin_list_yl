@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/models/favorite.dart';
 import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
@@ -78,6 +79,7 @@ class _FavoritePageState extends State<FavoritePage> {
               itemCount: favoriteProvider.favorites.length,
               itemBuilder: (context, index) {
                 final favorite = favoriteProvider.favorites[index];
+                final date = DateTime.tryParse(favorite.dateAdded);
 
                 return Dismissible(
                   key: ValueKey(favorite.id),
@@ -113,9 +115,23 @@ class _FavoritePageState extends State<FavoritePage> {
                       favorite.name,
                       style: const TextStyle(color: Colors.white),
                     ),
-                    subtitle: Text(
-                      favorite.personalNote ?? "Aucune note",
-                      style: const TextStyle(color: Colors.white70),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          favorite.personalNote ?? "Aucune note",
+                          style: const TextStyle(color: Colors.white70),
+                        ),
+                        Text(
+                          date == null
+                              ? favorite.dateAdded
+                              : "Ajouté le ${DateFormat("dd/MM/yyyy").format(date)}",
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
                     trailing: IconButton(
                       icon: const Icon(Icons.edit, color: Colors.white),
