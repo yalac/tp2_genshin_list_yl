@@ -48,7 +48,7 @@ class Favorite {
     gender: detail.gender,
     fandomUrl: detail.fandomUrl,
     imageUrl: detail.imageUrl,
-    dateAdded: DateFormat("dd/MM/yyyy").format(DateTime.now()),
+    dateAdded: DateFormat("yyyy-MM-dd HH:mm:ss").format(DateTime.now()),
   );
 
   // Permet de récupérer un Charactère détail
