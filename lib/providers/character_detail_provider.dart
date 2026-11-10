@@ -31,6 +31,9 @@ class CharacterDetailProvider extends ChangeNotifier {
     try {
       _detail = await api.getCharacterDetail(name);
       _state = ListState.success;
+    } on Exception catch (e) {
+      _errorMessage = e.toString();
+      _state = ListState.error;
     } catch (_) {
       _errorMessage = 'Impossible de charger les personnages. Vérifiez votre connexion et réessayez.';
       _state = ListState.error;
