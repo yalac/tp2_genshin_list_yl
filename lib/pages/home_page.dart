@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/pages/detail_page.dart';
@@ -19,11 +21,18 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   String _query = "";
   late bool _ascending;
+  Timer? _debounce;
 
   @override
   void initState() {
     super.initState();
     _ascending = context.read<SettingsProvider>().sortAscending;
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
   }
 
   @override
@@ -71,7 +80,13 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       Expanded(
                         child: TextField(
-                          onChanged: (value) => setState(() => _query = value),
+                          onChanged: (value) {
+                            _debounce?.cancel();
+                            _debounce = Timer(
+                              Duration(milliseconds: 500),
+                              () => setState(() => _query = value),
+                            );
+                          },
                           style: TextStyle(color: Colors.white),
                           decoration: InputDecoration(
                             hintText: "Rechercher un personnage",
