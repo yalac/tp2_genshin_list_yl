@@ -18,7 +18,13 @@ class CharactersApi implements ApiService {
       'matchCategories': 'true',
     });
 
-    var response = await client.get(url);
+    var response = await client
+        .get(url)
+        .timeout(
+          Duration(seconds: 15),
+          onTimeout: () =>
+              throw Exception("Erreur, le serveur met trop de temp à répondre"),
+        );
     if (response.statusCode == 200) {
       return characterFromJson(response.body);
     } else {
@@ -36,7 +42,13 @@ class CharactersApi implements ApiService {
     });
 
     // eviter qu'une requete sans reponse reste en chargement
-    var response = await client.get(url).timeout(Duration(seconds: 15));
+    var response = await client
+        .get(url)
+        .timeout(
+          Duration(seconds: 15),
+          onTimeout: () =>
+              throw Exception("Erreur, le serveur met rrop de temp à répondre"),
+        );
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
 
