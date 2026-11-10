@@ -33,15 +33,31 @@ class CharacterDetail {
 
     return CharacterDetail(
       id: json["id"] as int,
-      name: json["name"] ?? "Nom pas enregistré",
-      elementText: json["elementText"] ?? "Element pas enregistré",
-      weaponText: json["weaponText"] ?? "Arme pas enregistré",
+      name: (json["name"] ?? "").trim().isEmpty
+          ? "Nom pas enregistré"
+          : json["name"],
+      elementText: (json["elementText"] ?? "").trim().isEmpty
+          ? "Element pas enregistré"
+          : json["elementText"],
+      weaponText: (json["weaponText"] ?? "").trim().isEmpty
+          ? "Arme pas enregistré"
+          : json["weaponText"],
       rarity: json["rarity"] is num ? (json["rarity"] as num).toInt() : null,
-      region: json["region"] ?? "Région pas enregistré",
-      affiliation: json["affiliation"] ?? "Affiliation pas enregistré",
-      description: json["description"] ?? "Description pas enregistré",
-      birthday: json["birthday"] ?? "Anniversaire pas enregistré",
-      gender: json["gender"] ?? "Genre pas enregistré",
+      region: (json["region"] ?? "").trim().isEmpty
+          ? "Région pas enregistré"
+          : json["region"],
+      affiliation: (json["affiliation"] ?? "").trim().isEmpty
+          ? "Affiliation pas enregistré"
+          : json["affiliation"],
+      description: (json["description"] ?? "").trim().isEmpty
+          ? "Description pas enregistré"
+          : json["description"],
+      birthday: (json["birthday"] ?? "").trim().isEmpty
+          ? "Anniversaire pas enregistré"
+          : json["birthday"],
+      gender: (json["gender"] ?? "").trim().isEmpty
+          ? "Genre pas enregistré"
+          : json["gender"],
       fandomUrl: url is Map ? url["fandom"] : null,
       imageUrl: images is Map ? images["hoyowiki_icon"] : null,
     );
