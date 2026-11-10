@@ -38,7 +38,6 @@ class CharactersApi implements ApiService {
   Future<CharacterDetail> getCharacterDetail(String name) async {
     final url = Uri.https('genshin-db-api.vercel.app', '/api/v5/characters', {
       'query': name,
-      'resultLanguage': 'French',
     });
 
     // eviter qu'une requete sans reponse reste en chargement
