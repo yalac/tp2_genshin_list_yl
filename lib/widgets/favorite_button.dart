@@ -30,6 +30,7 @@ class FavoriteButton extends StatelessWidget {
 
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
+                  persist: false,
                   content: Text(
                     isFavorite
                         ? "${current.name} retiré des favoris"

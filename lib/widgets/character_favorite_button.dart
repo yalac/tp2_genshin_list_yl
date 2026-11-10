@@ -46,6 +46,7 @@ class CharacterFavoriteButton extends StatelessWidget {
 
         messenger.showSnackBar(
           SnackBar(
+            persist: false,
             content: Text(
               !success
                   ? "Impossible d'ajouter $name. Vérifiez votre connexion."

@@ -93,6 +93,7 @@ class _FavoritePageState extends State<FavoritePage> {
                     provider.remove(favorite.id);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
+                        persist: false,
                         content: Text("${favorite.name} retiré des favoris"),
                         action: SnackBarAction(
                           label: "Annuler",
