@@ -56,7 +56,7 @@ J'ai choisi comme thème les personnages de Genshin Impact parce que j'aime ce j
     - `helper.dart`
   
   - ***widgets/*** : contient le code réutilisables
-    - `character_favorite.dart`
+    - `character_favorite_button.dart`
     - `character_image.dart`
     - `error_message.dart`
     - `favorite_button.dart`
@@ -80,7 +80,7 @@ J'ai choisi comme thème les personnages de Genshin Impact parce que j'aime ce j
     - `character_provider_test.dart`
 
   - ***utils/*** contient les tests des utils
-    - `character_list_filtres.dart`
+    - `character_list_filtres_test.dart`
 
 ## Structure des pages
 
@@ -106,7 +106,7 @@ J'ai choisi comme thème les personnages de Genshin Impact parce que j'aime ce j
   - `description` : description du personnage
   - `birthday` : date d'anniversaire du personnage
   - `gender` : genre du personnage (homme ou femme)
-  - `fandomUrl` : lien vers la page wikipedia du personnage
+  - `fandomUrl` : lien vers la page wiki fandom du personnage
   - `imageUrl` : lien de l'image du personnage
 
 - ***Favorite***
@@ -120,7 +120,7 @@ J'ai choisi comme thème les personnages de Genshin Impact parce que j'aime ce j
   - `description` : description du personnage
   - `birthday` : date d'anniversaire du personnage
   - `gender` : genre du personnage (homme ou femme)
-  - `fandomUrl` : lien vers la page wikipedia du personnage
+  - `fandomUrl` : lien vers la page wiki fandom du personnage
   - `imageUrl` : lien de l'image du personnage
   - `personalNote` : note personnelle du personnage (vide par défaut)
   - `dateAdded` : date et heure d'ajout du favori (format : `aaaa-mm-jj hh:mm:ss`)
@@ -133,19 +133,19 @@ J'ai choisi comme thème les personnages de Genshin Impact parce que j'aime ce j
 | Colonne | Type | Remarque |
 |---|---|---|
 | id | Int | Clé primaire / NOT NULL |
-| name | String | NOT NULL |
-| element_text | String | NULLABLE |
-| weapon_text | String | NULLABLE |
+| name | Text | NOT NULL |
+| element_text | Text | NULLABLE |
+| weapon_text | Text | NULLABLE |
 | rarity | Int | NULLABLE |
-| region | String | NULLABLE |
-| affiliation | String | NULLABLE |
-| description | String | NULLABLE |
-| birthday | String | NULLABLE |
-| gender | String | NULLABLE |
-| fandom_url | String | NULLABLE |
-| image_url | String | NULLABLE |
-| personal_note | String | NULLABLE |
-| date_added | String | NOT NULL |
+| region | Text | NULLABLE |
+| affiliation | Text | NULLABLE |
+| description | Text | NULLABLE |
+| birthday | Text | NULLABLE |
+| gender | Text | NULLABLE |
+| fandom_url | Text | NULLABLE |
+| image_url | Text | NULLABLE |
+| personal_note | Text | NULLABLE |
+| date_added | Text | NOT NULL |
 
  La base SQLite gére : 
   - `l'ouverture`
