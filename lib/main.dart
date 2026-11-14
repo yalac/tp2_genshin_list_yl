@@ -39,6 +39,7 @@ class GenshinListApp extends StatelessWidget {
           create: (_) => SettingsProvider(),
         ),
       ],
+      // gére les paramètres
       child: Consumer<SettingsProvider>(
         builder: (context, settings, child) => MaterialApp(
           debugShowCheckedModeBanner: false,

@@ -5,7 +5,7 @@ import 'package:tp2_genshin_list_yl/utils/helper.dart';
 void main() {
   group('CharacterDetail modèle', () {
     test('fromJson relit une réponse complète', () {
-      // Arrange : le JSON que le serveur renverrait
+      // Arrange
       final json = getFakeDetailJson();
       // Act
       final detail = CharacterDetail.fromJson(json);
@@ -25,7 +25,7 @@ void main() {
     });
 
     test('fromJson met un texte par défaut quand un champ manque', () {
-      // Arrange : seulement l'id, tout le reste est absent
+      // Arrange
       final json = {'id': 1};
       // Act
       final detail = CharacterDetail.fromJson(json);
@@ -39,7 +39,6 @@ void main() {
       expect(detail.description, 'Description pas enregistré');
       expect(detail.birthday, 'Anniversaire pas enregistré');
       expect(detail.gender, 'Genre pas enregistré');
-      // Ces champs n'ont pas de texte par défaut : ils doivent être null
       expect(detail.rarity, isNull);
       expect(detail.fandomUrl, isNull);
       expect(detail.imageUrl, isNull);
@@ -48,7 +47,7 @@ void main() {
     test('fromJson lance une erreur si l\'id manque', () {
       // Arrange
       final json = getFakeDetailJson()..remove('id');
-      // Act + Assert
+      // Act et Assert
       expect(() => CharacterDetail.fromJson(json), throwsA(isA<TypeError>()));
     });
   });

@@ -27,6 +27,7 @@ class CharacterDetail {
   final String? fandomUrl;
   final String? imageUrl;
 
+  // Crée un CharacterDetail à partir du JSON reçu par l'API
   factory CharacterDetail.fromJson(Map<String, dynamic> json) {
     final images = json["images"];
     final url = json["url"];

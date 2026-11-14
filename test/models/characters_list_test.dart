@@ -7,7 +7,7 @@ import 'package:tp2_genshin_list_yl/utils/helper.dart';
 void main() {
   group('Character modèle', () {
     test('characterFromJson lit la liste de noms', () {
-      // Arrange : le JSON que le serveur renverrait
+      // Arrange
       final names = getFakeCharacters().map((c) => c.name).toList();
       final jsonString = jsonEncode(names);
       // Act
@@ -21,7 +21,7 @@ void main() {
     });
 
     test('characterFromJson lance une erreur si le JSON est invalide', () {
-      // Act + Assert
+      // Act
       expect(() => characterFromJson('pas du json'), throwsFormatException);
     });
 

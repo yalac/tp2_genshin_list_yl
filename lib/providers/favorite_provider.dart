@@ -21,18 +21,22 @@ class FavoriteProvider extends ChangeNotifier {
   ListState get state => _state;
   String get errorMessage => _errorMessage;
 
+  // Vérifie si un personnage est déjà dans les favoris grâce à son id
   bool isFavorite(int id) {
     return _favorites.any((favorite) => favorite.id == id);
   }
 
+  // Vérifie si un personnage est déjà dans les favoris grâce à son nom
   bool isFavoriteName(String name) {
     return _favorites.any((favorite) => favorite.name == name);
   }
 
+  // Vérifie si un personnage est en cours d'ajout aux favoris
   bool isPending(String name) {
     return _pending.contains(name);
   }
 
+  // Charge la liste des favoris depuis la base de données
   Future<void> load() async {
     _state = ListState.loading;
     _errorMessage = '';
@@ -40,6 +44,7 @@ class FavoriteProvider extends ChangeNotifier {
     await _updateDatabase();
   }
 
+  // Ajoute ou retire un personnage des favoris en fonction de condition
   Future<void> toggle(CharacterDetail character) async {
     if (isFavorite(character.id)) {
       await remove(character.id);
@@ -48,6 +53,7 @@ class FavoriteProvider extends ChangeNotifier {
     }
   }
 
+  // Ajoute ou retire un personnage des favoris
   Future<bool> toggleByName(String name) async {
     final matches = _favorites.where((favorite) => favorite.name == name);
     if (matches.isNotEmpty) {
@@ -71,20 +77,24 @@ class FavoriteProvider extends ChangeNotifier {
     }
   }
 
+  // Ajoute un personnage aux favoris
   Future<void> add(Favorite favorite) async {
     await _updateDatabase(() => _database.insert(favorite));
   }
 
+  // Retire un personnage des favoris
   Future<void> remove(int id) async {
     _favorites = _favorites.where((favorite) => favorite.id != id).toList();
     notifyListeners();
     await _updateDatabase(() => _database.delete(id));
   }
 
+  // Remet un personnage dans les favoris
   Future<void> restore(Favorite favorite) async {
     await add(favorite);
   }
 
+  // Met à jour la note d'un favori
   Future<void> updateNote(int id, String note) {
     final text = note.trim();
     return _updateDatabase(
@@ -92,6 +102,7 @@ class FavoriteProvider extends ChangeNotifier {
     );
   }
 
+  // Met à jour la base de données puis recharge les favoris
   Future<void> _updateDatabase([Future<void> Function()? action]) async {
     try {
       if (action != null) {

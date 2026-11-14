@@ -10,6 +10,7 @@ class CharacterProvider extends ChangeNotifier {
     load();
   }
 
+  // Récupérer les détails du personnage
   final ApiService api = getIt<ApiService>();
 
   List<Character> _character = [];
@@ -20,6 +21,7 @@ class CharacterProvider extends ChangeNotifier {
   ListState get state => _state;
   String get errorMessage => _errorMessage;
 
+  // Charge la liste des personnages depuis l'API
   Future<void> load() async {
     _state = ListState.loading;
     _errorMessage = "";

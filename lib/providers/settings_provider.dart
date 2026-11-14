@@ -7,6 +7,7 @@ class SettingsProvider extends ChangeNotifier {
     _loadData();
   }
 
+  // Récupère les préférences enregistrées
   final GenshinImpactPreferences _preferences =
       getIt<GenshinImpactPreferences>();
 
@@ -18,6 +19,7 @@ class SettingsProvider extends ChangeNotifier {
   bool get isDarkMode => _isDarkMode;
   bool get sortAscending => _sortAscending;
 
+  // Charge les préférences enregistrées
   Future<void> _loadData() async {
     _isDarkMode = await _preferences.getDarkMode();
     _sortAscending = await _preferences.getSortAscending();
@@ -25,12 +27,14 @@ class SettingsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Active ou désactive le mode sombre
   Future<void> setDarkMode(bool value) async {
     _isDarkMode = value;
     notifyListeners();
     await _preferences.setDarkMode(value);
   }
 
+  // Change le sens du tri : croissant ou décroissant
   Future<void> setSortAscending(bool value) async {
     _sortAscending = value;
     notifyListeners();

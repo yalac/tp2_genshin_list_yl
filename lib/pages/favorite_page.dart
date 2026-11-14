@@ -19,6 +19,7 @@ class FavoritePage extends StatefulWidget {
 }
 
 class _FavoritePageState extends State<FavoritePage> {
+  // fonction pour modifier les notes
   Future<void> _editNote(Favorite favorite) async {
     final note = await showDialog<String>(
       context: context,
@@ -29,6 +30,7 @@ class _FavoritePageState extends State<FavoritePage> {
     }
   }
 
+  // fonction pour ouvrir les détails
   void _openDetail(Favorite favorite) {
     Navigator.push(
       context,

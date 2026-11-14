@@ -13,6 +13,7 @@ class CharacterDetailProvider extends ChangeNotifier {
     _state = ListState.success;
   }
 
+  // Récupérer les détails du personnage
   final ApiService api = getIt<ApiService>();
 
   CharacterDetail? _detail;
@@ -23,6 +24,7 @@ class CharacterDetailProvider extends ChangeNotifier {
   ListState get state => _state;
   String get errorMessage => _errorMessage;
 
+  // Charge les détails d'un personnage à partir de son nom
   Future<void> load(String name) async {
     _state = ListState.loading;
     _errorMessage = "";

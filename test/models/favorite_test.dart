@@ -34,7 +34,7 @@ void main() {
       final favorite = Favorite.fromDetail(getFakeDetail());
       // Act
       final detail = favorite.toDetail();
-      // Assert : tous les champs
+      // Assert
       expect(detail.id, 10000038);
       expect(detail.name, 'Albedo');
       expect(detail.elementText, 'Géo');
@@ -109,7 +109,7 @@ void main() {
     });
 
     test('fromMap accepte des colonnes vides (null)', () {
-      // Arrange : seulement les colonnes obligatoires
+      // Arrange
       final map = {
         'id': 1,
         'name': 'Amber',

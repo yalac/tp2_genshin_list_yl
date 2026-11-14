@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// widget pour afficher la note personnelle
 class PersonalNote extends StatefulWidget {
   const PersonalNote({super.key, required this.initialNote});
 

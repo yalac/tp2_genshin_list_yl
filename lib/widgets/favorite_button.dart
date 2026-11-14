@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/models/character_detail.dart';
 import 'package:tp2_genshin_list_yl/providers/favorite_provider.dart';
 
+// widget pour le boutton des favoris
 class FavoriteButton extends StatelessWidget {
   const FavoriteButton({super.key, required this.detail});
 

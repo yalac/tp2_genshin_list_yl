@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tp2_genshin_list_yl/providers/favorite_provider.dart';
 
+// widget pour afficher un boutton coeur pour mettre en favoris
 class CharacterFavoriteButton extends StatelessWidget {
   const CharacterFavoriteButton({super.key, required this.name});
 

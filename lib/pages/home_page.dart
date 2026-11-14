@@ -20,15 +20,17 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   String _query = "";
-  late bool _ascending;
-  Timer? _debounce;
+  late bool _ascending; // Trie croissant ou décroissant
+  Timer? _debounce; // Timer pour attendre l'arrêt d'écriture avant de lancer la recherche
 
+  // Récupère le choix de tri enregistré dans les paramètres
   @override
   void initState() {
     super.initState();
     _ascending = context.read<SettingsProvider>().sortAscending;
   }
 
+  // Annule le timer pour éviter qu'il s'exécute après la fermeture de la page
   @override
   void dispose() {
     _debounce?.cancel();
